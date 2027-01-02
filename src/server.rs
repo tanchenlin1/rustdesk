@@ -640,23 +640,44 @@ pub fn check_zombie() {
 }
 
 fn apply_my_defaults() {
-    // 只有对应配置为空时才写入；用户在界面保存后的值不会被覆盖。
-    let defaults = [
+    // 可选：清理旧版本曾经写入配置文件的内置服务器信息。
+    // 只清理等于旧内置值的项；用户手动改成其他服务器时不会删除。
+    let old_builtin_values = [
         ("custom-rendezvous-server", "irust.cc.cd"),
+        ("custom-rendezvous-server", "112.18.82.199"),
         ("relay-server", "irust.cc.cd"),
+        ("relay-server", "112.18.82.199"),
         ("api-server", "http://irust.cc.cd:21114"),
+        ("api-server", "http://112.18.82.199:21114"),
+        ("api-server", "https://112.18.82.199:21114"),
         (
             "key",
             "DtjJsgUCN4rhZ9yZWcoTEpny+ddMIO57QrEB+EC94XU=",
         ),
-        ("verification-method", "use-both-password"),
-        ("approve-mode", "password"),
     ];
 
-    for (key, value) in defaults {
-        if Config::get_option(key).is_empty() {
-            Config::set_option(key.to_string(), value.to_string());
+    for (key, builtin_value) in old_builtin_values {
+        if Config::get_option(key) == builtin_value {
+            Config::set_option(key.to_string(), String::new());
         }
+    }
+
+    // 只放进内存兜底，不写入 RustDesk2.toml。
+    // 用户手动填写的 custom-rendezvous-server 优先级高于这个值。
+    *hbb_common::config::PROD_RENDEZVOUS_SERVER
+        .write()
+        .unwrap() = "irust.cc.cd".to_owned();
+
+    // 密码模式和接入模式仍可写入配置，它们不是服务器地址。
+    if Config::get_option("verification-method").is_empty() {
+        Config::set_option(
+            "verification-method".to_string(),
+            "use-both-passwords".to_string(),
+        );
+    }
+
+    if Config::get_option("approve-mode").is_empty() {
+        Config::set_option("approve-mode".to_string(), "password".to_string());
     }
 
     // 已经存在永久密码时不覆盖。
