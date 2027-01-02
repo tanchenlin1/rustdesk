@@ -1390,7 +1390,7 @@ fn get_relay_server(&self, provided_by_rendezvous_server: String) -> String {
 
     // 用户没有手动填写 relay-server 时，使用内置域名。
     if relay_server.is_empty() {
-        relay_server = "irust.cc.cd".to_owned();
+        relay_server = crate::common::MY_RUSTDESK_HOST.to_owned();
     }
 
     if relay_server.is_empty() {
