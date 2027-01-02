@@ -1386,19 +1386,26 @@ impl RendezvousMediator {
     }
 
 fn get_relay_server(&self, provided_by_rendezvous_server: String) -> String {
+    // 1. 用户手动填写的中继服务器优先级最高
     let mut relay_server = Config::get_option("relay-server");
 
-    // 用户没有手动填写 relay-server 时，使用内置域名。
+    // 2. 用户没有单独填写中继时，使用当前信令/打洞流程携带的中继地址
+    if relay_server.is_empty() {
+        relay_server = provided_by_rendezvous_server;
+    }
+
+    // 3. 服务端没有单独下发中继地址时，跟随当前实际连接的 ID 服务器。
+    //    self.host 可能是用户填写的自定义 ID 服务器，
+    //    也可能是隐藏模式下运行时兜底的 irust.cc.cd。
+    if relay_server.is_empty() && !self.host.is_empty() {
+        relay_server = crate::increase_port(&self.host, 1);
+    }
+
+    // 4. 最后再使用内置域名兜底
     if relay_server.is_empty() {
         relay_server = crate::common::MY_RUSTDESK_HOST.to_owned();
     }
 
-    if relay_server.is_empty() {
-        relay_server = provided_by_rendezvous_server;
-    }
-    if relay_server.is_empty() {
-        relay_server = crate::increase_port(&self.host, 1);
-    }
     relay_server
 }
 
