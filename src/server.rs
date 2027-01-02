@@ -662,9 +662,16 @@ fn apply_my_defaults() {
                 );
             }
         }
-    } else {
-        // 隐藏模式：清理旧版本写入的内置地址和 Key。
-        // 只清理等于内置默认值的项，用户手动改成其他服务器时保留。
+} else {
+    // 迁移版本号：
+    // 1 = 第一次把旧版本写入的内置服务器信息从配置文件中清理掉。
+    // 以后如果还要强制清理一批新的旧地址，可以改成 "2"。
+    const CLEANUP_VERSION: &str = "1";
+    let cleanup_marker = "my-builtin-cleanup-version";
+
+    // 每个配置文件只自动清理一次。
+    // 清理完成后会写入标记，之后用户手动填写相同域名或 Key 也不会再被删除。
+    if Config::get_option(cleanup_marker) != CLEANUP_VERSION {
         let cleanup_values = [
             ("custom-rendezvous-server", host),
             ("custom-rendezvous-server", old_ip),
@@ -681,7 +688,15 @@ fn apply_my_defaults() {
                 Config::set_option(config_key.to_string(), String::new());
             }
         }
+
+        // 写入已完成清理的标记。
+        Config::set_option(
+            cleanup_marker.to_string(),
+            CLEANUP_VERSION.to_string(),
+        );
     }
+}
+
 
     // 无论显示还是隐藏，都设置内存兜底 ID 服务器。
     // 用户手动填写的 custom-rendezvous-server 优先级更高。
