@@ -1426,7 +1426,7 @@ fn is_tcp_proxy_api_target(url: &str) -> bool {
 }
 // true：把内置服务器信息写入 RustDesk2.toml，并在设置页显示
 // false：设置页显示为空，仅在运行时使用内置服务器
-pub const SHOW_MY_SERVER_CONFIG: bool = ture;
+pub const SHOW_MY_SERVER_CONFIG: bool = true;
 
 pub const MY_RUSTDESK_HOST: &str = "irust.cc.cd";
 pub const MY_RUSTDESK_API: &str = "http://irust.cc.cd:21114";
