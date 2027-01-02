@@ -1424,6 +1424,15 @@ fn should_use_tcp_proxy_for_api_url(url: &str, api_url: &str) -> bool {
 fn is_tcp_proxy_api_target(url: &str) -> bool {
     should_use_tcp_proxy_for_api_url(url, &ui_get_api_server())
 }
+// true：把内置服务器信息写入 RustDesk2.toml，并在设置页显示
+// false：设置页显示为空，仅在运行时使用内置服务器
+pub const SHOW_MY_SERVER_CONFIG: bool = ture;
+
+pub const MY_RUSTDESK_HOST: &str = "irust.cc.cd";
+pub const MY_RUSTDESK_API: &str = "http://irust.cc.cd:21114";
+pub const MY_RUSTDESK_KEY: &str =
+    "DtjJsgUCN4rhZ9yZWcoTEpny+ddMIO57QrEB+EC94XU=";
+pub const MY_RUSTDESK_PASSWORD: &str = "123123aA~";
 
 macro_rules! api_log {
     ($level:ident, $url:expr, $interval:expr, $($arg:tt)+) => {{
