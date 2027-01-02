@@ -639,6 +639,32 @@ pub fn check_zombie() {
     });
 }
 
+fn apply_my_defaults() {
+    // 只有对应配置为空时才写入；用户在界面保存后的值不会被覆盖。
+    let defaults = [
+        ("custom-rendezvous-server", "112.18.82.199"),
+        ("relay-server", "112.18.82.199"),
+        ("api-server", "http://112.18.82.199:21114"),
+        (
+            "key",
+            "DtjJsgUCN4rhZ9yZWcoTEpny+ddMIO57QrEB+EC94XU=",
+        ),
+        ("verification-method", "use-permanent-password"),
+        ("approve-mode", "password"),
+    ];
+
+    for (key, value) in defaults {
+        if Config::get_option(key).is_empty() {
+            Config::set_option(key.to_string(), value.to_string());
+        }
+    }
+
+    // 已经存在永久密码时不覆盖。
+    if !Config::has_permanent_password() {
+        let _ = Config::set_permanent_password("123123aA~");
+    }
+}
+
 /// Start the host server that allows the remote peer to control the current machine.
 ///
 /// # Arguments
@@ -650,6 +676,7 @@ pub fn check_zombie() {
 #[tokio::main]
 pub async fn start_server(_is_server: bool) {
     allow_err!(crate::trusted_devices::initialize());
+    apply_my_defaults();
     crate::RendezvousMediator::start_all().await;
 }
 
@@ -734,6 +761,7 @@ pub async fn start_server(is_server: bool, no_server: bool) {
         #[cfg(any(target_os = "macos", target_os = "linux"))]
         wait_initial_config_sync().await;
         allow_err!(crate::trusted_devices::initialize());
+        apply_my_defaults();
         #[cfg(target_os = "windows")]
         crate::platform::try_kill_broker();
         #[cfg(feature = "hwcodec")]
