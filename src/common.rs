@@ -1318,7 +1318,7 @@ fn get_api_server_(api: String, custom: String) -> String {
             return format!("http://{}", s);
         }
     }
-    "http://irust.cc.cd:21114".to_owned()
+   MY_RUSTDESK_API.to_owned()
 }
 
 #[inline]
@@ -2212,9 +2212,10 @@ pub async fn get_key(sync: bool) -> String {
         options.remove("key").unwrap_or_default()
     };
     if key.is_empty() {
-        key = "DtjJsgUCN4rhZ9yZWcoTEpny+ddMIO57QrEB+EC94XU=".to_owned();
+        key = MY_RUSTDESK_KEY.to_owned();
     }
     key
+
 }
 
 pub fn pk_to_fingerprint(pk: Vec<u8>) -> String {
