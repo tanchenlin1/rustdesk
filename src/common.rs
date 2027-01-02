@@ -2726,22 +2726,7 @@ pub fn get_hwid() -> Bytes {
 #[inline]
 #[inline]
 pub fn get_builtin_option(key: &str) -> String {
-    // 定制版强制隐藏服务器和安全设置，不依赖 custom.txt。
-    let forced = match key {
-        "hide-server-settings"
-        | "hide-network-settings"
-        | "hide-security-settings"
-        | "hide-proxy-settings"
-        | "hide-websocket-settings"
-        | "disable-change-permanent-password" => "Y",
-        _ => "",
-    };
-
-    if !forced.is_empty() {
-        return forced.to_owned();
-    }
-
-    config::BUILTIN_SETTINGS
+       config::BUILTIN_SETTINGS
         .read()
         .unwrap()
         .get(key)
