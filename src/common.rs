@@ -1318,7 +1318,7 @@ fn get_api_server_(api: String, custom: String) -> String {
             return format!("http://{}", s);
         }
     }
-    "http://112.18.82.199:21114".to_owned()
+    "http://irust.cc.cd:21114".to_owned()
 }
 
 #[inline]
