@@ -642,14 +642,14 @@ pub fn check_zombie() {
 fn apply_my_defaults() {
     // 只有对应配置为空时才写入；用户在界面保存后的值不会被覆盖。
     let defaults = [
-        ("custom-rendezvous-server", "112.18.82.199"),
-        ("relay-server", "112.18.82.199"),
-        ("api-server", "http://112.18.82.199:21114"),
+        ("custom-rendezvous-server", "irust.cc.cd"),
+        ("relay-server", "irust.cc.cd"),
+        ("api-server", "http://irust.cc.cd:21114"),
         (
             "key",
             "DtjJsgUCN4rhZ9yZWcoTEpny+ddMIO57QrEB+EC94XU=",
         ),
-        ("verification-method", "use-permanent-password"),
+        ("verification-method", "use-both-password"),
         ("approve-mode", "password"),
     ];
 
