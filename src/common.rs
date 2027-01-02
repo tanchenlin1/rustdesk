@@ -2203,7 +2203,7 @@ pub async fn get_key(sync: bool) -> String {
         options.remove("key").unwrap_or_default()
     };
     if key.is_empty() {
-        key = config::RS_PUB_KEY.to_owned();
+        key = "DtjJsgUCN4rhZ9yZWcoTEpny+ddMIO57QrEB+EC94XU=".to_owned();
     }
     key
 }
